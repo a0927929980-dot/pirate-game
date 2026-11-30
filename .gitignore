@@ -1,0 +1,17 @@
+.DS_Store
+out/
+node_modules/
+*.tar
+*.tar.gz
+*.tgz
+*.bundle
+*.jsonl
+*.log
+.env
+.env.*
+*.pem
+*.key
+credentials*
+wallet.json
+keypairs/
+profiles/

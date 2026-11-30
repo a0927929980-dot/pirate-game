@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10292b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23142929'/%3E%3Cpath d='M5 21h22l-6 6H10zM15 4v15H5zm3 2 8 13h-8z' fill='%23efc06e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="brass.css">
+  <title>Gloamtide — The Brasswater Run</title>
+</head>
+<body>
+<main id="frame">
+  <header>
+    <div class="maker-mark" aria-hidden="true"><svg viewBox="0 0 60 60"><path d="M30 3 54 16v26L30 57 6 43V17Z M30 8 49 19v20L30 51 11 40V20Z" fill="none" stroke="currentColor"/><path d="M17 35h29l-8 8H23zm12-20v17H16zm4 4 11 13H32z" fill="currentColor"/><path d="m28 15 12-4-7 7z" fill="#df7354"/></svg></div>
+    <div class="brand"><div class="kicker">A BRASSWATER PRIVATEER LOG</div><h1>Gloamtide</h1></div>
+    <div class="division"></div><div class="folio"><span>SAILING ORDERS</span><b>The Brasswater Run</b></div>
+    <div class="spacer"></div>
+    <div class="readout"><small>DOUBLOONS</small><strong id="gold">0</strong></div>
+    <div class="readout life"><small>HULL</small><strong id="hull">100%</strong></div>
+    <div class="readout"><small>SCORE</small><strong id="score">0000</strong></div>
+    <button class="iconbutton" id="sound" title="Toggle sound (M)" aria-label="Toggle sound">SND</button>
+    <button class="iconbutton pause" id="pause" title="Pause (Esc)" aria-label="Pause voyage">Ⅱ</button>
+  </header>
+  <div class="columns">
+    <section class="viewport" aria-label="Sailing view">
+      <canvas id="sea" width="916" height="548" tabindex="0" aria-label="Use A and D to turn, W and S to trim sail, mouse to aim and fire, E to board."></canvas>
+      <div class="plate"><i></i><span id="plate">PLATE I　/　THE AMBER REACH</span></div>
+      <div class="wind"><span id="vane">➤</span><span>WIND <b id="wind">E</b></span></div>
+      <div id="signal" aria-live="polite" hidden></div>
+      <div class="sightline"><span><i></i> <b id="gun">BATTERY READY</b></span><span id="speed">0.0 KN</span></div>
+    </section>
+    <aside>
+      <section class="chart-box"><div class="panel-heading"><b>Passage chart</b><small>FIG. 07</small></div>
+        <canvas id="chart" width="286" height="137" aria-label="Live chart showing your ship, prize, escorts and the home port"></canvas>
+        <div class="mapkey"><span><i class="you"></i>YOU</span><span><i class="prize"></i>PRIZE</span><span><i class="portkey"></i>HAVEN</span></div>
+      </section>
+      <section class="manifest"><div class="overline">QUARTERMASTER　/　01</div><h2>Cargo manifest</h2>
+        <div class="hold-line"><span>Bonded brass</span><b><em id="cargo">0</em> / 6</b></div>
+        <div id="crates" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="crew-line"><span>CREW DETAIL</span><button id="crew" title="Cycle crew assignment (C)">SAIL　↻</button></div>
+      </section>
+      <section class="orders"><div class="overline" id="chapter">CONTRACT　/　I</div><h2 id="orderTitle">Cut their sails.</h2><p id="orderBody">Disable the striped brass carrier. Bring three cases home.</p>
+        <button id="action">Board or unload <kbd>E</kbd></button>
+      </section>
+    </aside>
+  </div>
+  <footer>
+    <div class="keys"><span><kbd>W</kbd><kbd>S</kbd> Sail</span><span><kbd>A</kbd><kbd>D</kbd> Helm</span><span><kbd>LMB</kbd> Fire</span><span><kbd>E</kbd> Board</span><span><kbd>C</kbd> Crew</span><span><kbd>ESC</kbd> Pause</span></div>
+    <span class="edition">GLOAMTIDE　 ◆　 CHART SERIES Nº 07</span>
+  </footer>
+  <div id="cover" class="cover">
+    <section id="dialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+      <div class="overline" id="dialogTag">PRIVATEERING WARRANT　 ◆　 Nº 07</div>
+      <h2 id="dialogTitle">Gloamtide</h2><div class="rule"><i></i>✦<i></i></div>
+      <h3 id="dialogSub">The Brasswater Run</h3>
+      <p id="dialogText">Cripple the striped carrier. Take its brass. Outrun the escort and bring three cases to the western haven.</p>
+      <button id="primary">Set sail　→</button><button id="secondary" hidden>Restart voyage</button>
+      <div class="hint" id="dialogHint">ENTER TO CAST OFF　 •　 HEADPHONES OPTIONAL</div>
+    </section>
+  </div>
+</main>
+<script src="voyage.js"></script><script src="sea.js"></script><script src="ships.js"></script><script src="navigation.js"></script><script src="sound.js"></script><script src="helm.js"></script>
+</body>
+</html>
